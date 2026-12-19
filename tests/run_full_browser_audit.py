@@ -1,12 +1,16 @@
 import os
+import sys
 import json
 import asyncio
 import websockets
 import base64
 import urllib.request
-from init_db import initialize_database
 
-ARTIFACT_DIR = r"C:\Users\Parth\.gemini\antigravity-ide\brain\0d4e6174-1f24-44c5-9674-349707d279e2"
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from database.init_db import initialize_database
+
+ARTIFACT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artifacts")
 BASE_URL = "http://127.0.0.1:5000"
 
 async def get_page_ws():

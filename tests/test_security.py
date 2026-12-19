@@ -11,9 +11,13 @@ Covers:
 8. AuditLog Generation Verification
 """
 
+import os
 import sys
 import json
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from app import app
 from db import query_db
 

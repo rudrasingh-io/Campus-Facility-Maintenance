@@ -287,7 +287,7 @@ DEMO_MODE=false
 ### 7. Initialize Database Schema & Seed Data
 Run the automated initialization utility:
 ```bash
-python init_db.py
+python database/init_db.py
 ```
 *This creates all 15 tables, registers triggers, and populates initial sample data and demo accounts.*
 
@@ -304,7 +304,7 @@ Open **[http://127.0.0.1:5000](http://127.0.0.1:5000)** in your browser to acces
 Campus FMS includes an automated security test harness verifying 35 distinct controls:
 
 ```bash
-python test_security.py
+python tests/test_security.py
 ```
 
 ### Test Suite Coverage:
@@ -332,15 +332,21 @@ SECURITY SUITE SUMMARY: 35/35 TESTS PASSED
 Campus-Facility-Maintenance/
 ├── app.py                      # Core Flask application, auth filters, REST API controllers
 ├── db.py                       # MySQL connection pool and transaction helper
-├── init_db.py                  # Database initialization, schema creation & seed loader
-├── schema.sql                  # MySQL 8.0 15-table 3NF schema, indexes & triggers
-├── seed.sql                    # Initial seed data, assets, trades & demo accounts
 ├── requirements.txt            # Python dependencies
+├── Procfile                    # Process entry definition
+├── vercel.json                 # Vercel serverless deployment config
 ├── .env.example                # Sample environment configuration template
 ├── .gitignore                  # Git ignore rules (.venv, .env, __pycache__)
-├── test_security.py            # Comprehensive 35-point automated security test suite
-├── test_e2e_lifecycle.py       # Live HTTP end-to-end request lifecycle test
-├── run_full_browser_audit.py   # Headless browser accessibility and console audit
+├── api/                        # Serverless entrypoint wrapper
+├── database/
+│   ├── init_db.py              # Database initialization, schema creation & seed loader
+│   ├── setup_cloud_db.py       # Cloud MySQL setup utility
+│   ├── schema.sql              # MySQL 8.0 15-table 3NF schema, indexes & triggers
+│   └── seed.sql                # Initial seed data, assets, trades & demo accounts
+├── tests/
+│   ├── test_security.py        # Comprehensive 35-point automated security test suite
+│   ├── test_e2e_lifecycle.py   # Live HTTP end-to-end request lifecycle test
+│   └── run_full_browser_audit.py # Headless browser accessibility and console audit
 ├── templates/                  # Jinja2 HTML5 views
 │   ├── index.html              # Role gateway redirector
 │   ├── landing.html            # Public landing page with console cards
