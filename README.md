@@ -1,33 +1,27 @@
 <div align="center">
 
-# 🏛️ Campus Facility Maintenance Request Management System (Campus FMS)
+# Campus Facility Maintenance Request Management System (Campus FMS)
 
 **An enterprise-grade, full-stack facility operations, technician dispatch, and maintenance management platform engineered for academic institutions and enterprise campuses.**
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.0.0-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Vanilla JS](https://img.shields.io/badge/Frontend-Modern_Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Security Audited](https://img.shields.io/badge/Security_Tests-35%2F35_PASSED-16a34a?style=for-the-badge&logo=shield&logoColor=white)](#-automated-testing--security-verification)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+**Live Demo:** https://campus-facility-maintenance.vercel.app · **Stack:** Python 3.10+ · Flask 3.0 · MySQL 8.0 · Vanilla JS · **Tests:** `35/35` security tests passing · MIT License
 
-<br />
 
 <p align="center">
-  <a href="#-key-highlights">Key Highlights</a> •
-  <a href="#-system-architecture">System Architecture</a> •
-  <a href="#-role-based-consoles">Consoles & Workflows</a> •
-  <a href="#-database-schema--design">Database Design</a> •
-  <a href="#-security--access-control">Security Controls</a> •
-  <a href="#-quickstart-guide">Quickstart Guide</a> •
-  <a href="#-demo-credentials">Demo Credentials</a>
+  <a href="#key-highlights">Key Highlights</a> •
+  <a href="#system-architecture">System Architecture</a> •
+  <a href="#role-based-consoles">Consoles & Workflows</a> •
+  <a href="#database-schema--design">Database Design</a> •
+  <a href="#security--access-control">Security Controls</a> •
+  <a href="#quickstart-guide">Quickstart Guide</a> •
+  <a href="#demo-credentials">Demo Credentials</a>
 </p>
 
 </div>
 
 ---
 
-## 📌 Executive Summary
+## Executive Summary
 
 Managing facility maintenance across sprawling university campuses often suffers from fragmented incident logging, untracked work orders, broken accountability chains, and zero visibility into material expenditures and SLA adherence.
 
@@ -40,35 +34,35 @@ Managing facility maintenance across sprawling university campuses often suffers
 
 ---
 
-## ✨ Key Highlights
+## Key Highlights
 
-- ⚡ **Lightweight & Blazing Fast:** Built with clean Python Flask backend and modern Vanilla HTML5/CSS3/ES6+ JavaScript without cumbersome node build steps or client-side bloat.
-- 🔒 **Defense-in-Depth Security:** Server-side RBAC (`@role_required`), cryptographic CSRF tokens, database-backed brute force protection (5-attempt 15-minute lock), IDOR prevention, and HTTP security headers.
-- 🗄️ **Strict 15-Table 3NF MySQL Database:** Normalized relational architecture featuring Foreign Keys with cascade rules, custom indexes, automated status logging triggers, and least-privilege database user isolation.
-- ⏱️ **Real-Time SLA & Escalation Engine:** Built-in priority matrix (`Urgent` 12h, `High` 24h, `Medium` 48h, `Low` 72h) with dynamic countdowns and deadline alerts.
-- ⭐ **Closed-Loop Feedback:** Requesters review resolutions and rate technician service with 1–5 star ratings and qualitative remarks before a ticket is archived as `Closed`.
-- 📊 **Executive Analytics:** High-level executive dashboard featuring interactive Chart.js visualizations, financial breakdowns, and tamper-evident audit logs.
+- **Lightweight & Blazing Fast:** Built with clean Python Flask backend and modern Vanilla HTML5/CSS3/ES6+ JavaScript without cumbersome node build steps or client-side bloat.
+- **Defense-in-Depth Security:** Server-side RBAC (`@role_required`), cryptographic CSRF tokens, database-backed brute force protection (5-attempt 15-minute lock), IDOR prevention, and HTTP security headers.
+- **Strict 15-Table 3NF MySQL Database:** Normalized relational architecture featuring Foreign Keys with cascade rules, custom indexes, automated status logging triggers, and least-privilege database user isolation.
+- **Real-Time SLA & Escalation Engine:** Built-in priority matrix (`Urgent` 12h, `High` 24h, `Medium` 48h, `Low` 72h) with dynamic countdowns and deadline alerts.
+- **Closed-Loop Feedback:** Requesters review resolutions and rate technician service with 1–5 star ratings and qualitative remarks before a ticket is archived as `Closed`.
+- **Executive Analytics:** High-level executive dashboard featuring interactive Chart.js visualizations, financial breakdowns, and tamper-evident audit logs.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
     subgraph ClientConsoles ["1. Client Tier (Isolated Role Consoles)"]
         direction LR
-        A["🧑‍🎓 <b>Student & Staff</b><br/>/portal"]
-        B["🔧 <b>Technician</b><br/>/technician"]
-        C["🏢 <b>Facility Admin</b><br/>/admin"]
-        D["📈 <b>Management</b><br/>/management (Read-Only)"]
+        A["<b>Student & Staff</b><br/>/portal"]
+        B["<b>Technician</b><br/>/technician"]
+        C["<b>Facility Admin</b><br/>/admin"]
+        D["<b>Management</b><br/>/management (Read-Only)"]
     end
 
     subgraph SecurityLayer ["2. Security & Middleware Tier"]
         direction LR
-        SEC1["🛡️ <b>CSRF Shield</b><br/>X-CSRF-Token"]
-        SEC2["🔐 <b>Server RBAC</b><br/>@role_required"]
-        SEC3["🛑 <b>Lockout Defense</b><br/>15m Rate Limit"]
-        SEC4["⏱️ <b>Idle Expiry</b><br/>30m Timeout"]
+        SEC1["<b>CSRF Shield</b><br/>X-CSRF-Token"]
+        SEC2["<b>Server RBAC</b><br/>@role_required"]
+        SEC3["<b>Lockout Defense</b><br/>15m Rate Limit"]
+        SEC4["<b>Idle Expiry</b><br/>30m Timeout"]
     end
 
     subgraph BackendAPI ["3. Application Layer (Python Flask 3.0)"]
@@ -90,94 +84,65 @@ flowchart TD
     SecurityLayer ==> BackendAPI
     BackendAPI ==> DatabaseTier
 
-    style ClientConsoles fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff
-    style SecurityLayer fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#ffffff
-    style BackendAPI fill:#14532d,stroke:#4ade80,stroke-width:2px,color:#ffffff
-    style DatabaseTier fill:#3b0764,stroke:#c084fc,stroke-width:2px,color:#ffffff
-
-    style A fill:#1e293b,stroke:#38bdf8,color:#ffffff
-    style B fill:#1e293b,stroke:#38bdf8,color:#ffffff
-    style C fill:#1e293b,stroke:#38bdf8,color:#ffffff
-    style D fill:#1e293b,stroke:#38bdf8,color:#ffffff
-
-    style SEC1 fill:#312e81,stroke:#818cf8,color:#ffffff
-    style SEC2 fill:#312e81,stroke:#818cf8,color:#ffffff
-    style SEC3 fill:#312e81,stroke:#818cf8,color:#ffffff
-    style SEC4 fill:#312e81,stroke:#818cf8,color:#ffffff
-
-    style API1 fill:#166534,stroke:#4ade80,color:#ffffff
-    style API2 fill:#166534,stroke:#4ade80,color:#ffffff
-    style API3 fill:#166534,stroke:#4ade80,color:#ffffff
-    style API4 fill:#166534,stroke:#4ade80,color:#ffffff
-
-    style DB fill:#581c87,stroke:#c084fc,color:#ffffff
-    style TRG fill:#581c87,stroke:#c084fc,color:#ffffff
-    style AUD fill:#581c87,stroke:#c084fc,color:#ffffff
 ```
 
 ---
 
-## 🔄 Maintenance Request Lifecycle
+## Maintenance Request Lifecycle
 
 Campus FMS enforces a strict, **forward-only** ticket lifecycle. Skipped phases or retrogressive transitions are rejected at both the application API layer and by native database triggers.
 
 ```mermaid
 flowchart TD
-    A["🟢 <b>STAGE 1: OPEN</b><br/>Ticket created by requester via Student/Staff Portal"]
-    B["🔵 <b>STAGE 2: ASSIGNED</b><br/>Skill-matched technician dispatched by Facility Admin"]
-    C["🟡 <b>STAGE 3: IN PROGRESS</b><br/>Technician logs labor description and material expenses (₹)"]
-    D["🟣 <b>STAGE 4: RESOLVED</b><br/>Work completed by technician; pending requester inspection"]
-    E["⚪ <b>STAGE 5: CLOSED</b><br/>Requester reviews resolution and submits 1–5★ rating"]
+    A["<b>STAGE 1: OPEN</b><br/>Ticket created by requester via Student/Staff Portal"]
+    B["<b>STAGE 2: ASSIGNED</b><br/>Skill-matched technician dispatched by Facility Admin"]
+    C["<b>STAGE 3: IN PROGRESS</b><br/>Technician logs labor description and material expenses (₹)"]
+    D["<b>STAGE 4: RESOLVED</b><br/>Work completed by technician; pending requester inspection"]
+    E["<b>STAGE 5: CLOSED</b><br/>Requester reviews resolution and submits 1–5 rating"]
 
     A -->|"Admin assigns technician"| B
     B -->|"Technician records initial work log"| C
     C -->|"Technician marks job completed"| D
     D -->|"Requester submits feedback & rating"| E
 
-    style A fill:#064e3b,stroke:#22c55e,stroke-width:2px,color:#ffffff
-    style B fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#ffffff
-    style C fill:#78350f,stroke:#f59e0b,stroke-width:2px,color:#ffffff
-    style D fill:#581c87,stroke:#a855f7,stroke-width:2px,color:#ffffff
-    style E fill:#1e293b,stroke:#94a3b8,stroke-width:2px,color:#ffffff
 ```
 
-### 📋 Visual State Progression
+### Visual State Progression
 
 ```
 ┌─────────────────┐       Admin Dispatches Tech       ┌──────────────────────┐
-│  🟢 1. OPEN     │ ────────────────────────────────> │  🔵 2. ASSIGNED      │
+│   1. OPEN     │ ────────────────────────────────> │   2. ASSIGNED      │
 │  Ticket Filed   │                                   │  Skill-Matched Tech  │
 └─────────────────┘                                   └──────────────────────┘
                                                                  │
                                                        Tech Adds Work Log
-                                                                 ▼
+                                                                 
 ┌─────────────────┐       Tech Marks Done             ┌──────────────────────┐
-│  🟣 4. RESOLVED │ <──────────────────────────────── │  🟡 3. IN PROGRESS   │
+│   4. RESOLVED │ <──────────────────────────────── │   3. IN PROGRESS   │
 │  Pending Review │                                   │  Labor & Parts (₹)   │
 └─────────────────┘                                   └──────────────────────┘
          │
-User Rates Service (1–5★)
-         ▼
+User Rates Service (1–5)
+         
 ┌─────────────────┐
-│  ⚪ 5. CLOSED   │
+│   5. CLOSED   │
 │  Archived Order │
 └─────────────────┘
 ```
 
-### 📊 Lifecycle State & Transition Matrix
+### Lifecycle State & Transition Matrix
 
 | Step | Status | Permitted Actor | Triggering Action | State Description & Allowed Operations | DB Trigger Validation |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **01** | `Open` | Student / Staff | Request submission (`/portal`) | Initial ticket created; awaiting dispatch review. | `trg_requests_insert_history` auto-records initial state in `StatusHistory`. |
 | **02** | `Assigned` | Facility Admin | Technician dispatch (`/admin`) | Ticket assigned to an available technician matching required skill. | Validates technician active status; advances status to `Assigned`. |
 | **03** | `In Progress` | Technician | First work log entry (`/technician`) | Technician arrives on site; itemizes labor and spare parts in **₹**. | Auto-advances from `Assigned` when first work log is submitted. |
-| **04** | `Resolved` | Technician | Job resolution (`/technician`) | Repair verified by technician; stops SLA clock; notifies requester. | Trigger validates forward step (`In Progress` ➔ `Resolved`). |
-| **05** | `Closed` | Student / Staff | Feedback & rating (`/portal`) | Requester confirms fix, provides 1–5★ rating; ticket permanently archived. | Terminal state; trigger rejects any further status mutation. |
-
+| **04** | `Resolved` | Technician | Job resolution (`/technician`) | Repair verified by technician; stops SLA clock; notifies requester. | Trigger validates forward step (`In Progress`  `Resolved`). |
+| **05** | `Closed` | Student / Staff | Feedback & rating (`/portal`) | Requester confirms fix, provides 1–5 rating; ticket permanently archived. | Terminal state; trigger rejects any further status mutation. |
 
 ---
 
-## 👥 Role-Based Consoles
+## Role-Based Consoles
 
 | Console Role | Console Route | Login Route | Capabilities & Permissions | Object-Level Isolation |
 | :--- | :--- | :--- | :--- | :--- |
@@ -188,7 +153,7 @@ User Rates Service (1–5★)
 
 ---
 
-## 🛡️ Security & Access Control
+## Security & Access Control
 
 Campus FMS incorporates enterprise-grade security standards:
 
@@ -217,7 +182,7 @@ Every namespaced endpoint (`/api/portal/*`, `/api/technician/*`, `/api/admin/*`,
 
 ---
 
-## 🗄️ Database Schema & Design
+## Database Schema & Design
 
 Campus FMS utilizes a fully normalized **15-table 3NF relational schema** hosted in MySQL 8.0:
 
@@ -242,11 +207,11 @@ campus_fms
 
 ### Automated MySQL Triggers
 - **`trg_requests_insert_history`**: Automatically captures an initial `Open` audit event in `StatusHistory` upon ticket creation.
-- **`trg_requests_update_history`**: Validates forward-only progression (`Open` ➔ `Assigned` ➔ `In Progress` ➔ `Resolved` ➔ `Closed`) and raises MySQL error `45000` on illegal or backward transitions.
+- **`trg_requests_update_history`**: Validates forward-only progression (`Open` → `Assigned` → `In Progress` → `Resolved` → `Closed`) and raises MySQL error `45000` on illegal or backward transitions.
 
 ---
 
-## 🔑 Demo Credentials
+## Demo Credentials
 
 To test each console without manual registration, use the pre-configured accounts below:
 
@@ -266,7 +231,7 @@ To test each console without manual registration, use the pre-configured account
 
 ---
 
-## 🚀 Quickstart Guide
+## Quickstart Guide
 
 ### 1. Prerequisites
 - **Python 3.10+**
@@ -334,7 +299,7 @@ Open **[http://127.0.0.1:5000](http://127.0.0.1:5000)** in your browser to acces
 
 ---
 
-## 🧪 Automated Testing & Security Verification
+## Automated Testing & Security Verification
 
 Campus FMS includes an automated security test harness verifying 35 distinct controls:
 
@@ -361,7 +326,7 @@ SECURITY SUITE SUMMARY: 35/35 TESTS PASSED
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Campus-Facility-Maintenance/
@@ -404,13 +369,13 @@ Campus-Facility-Maintenance/
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source and licensed under the **[MIT License](LICENSE)**.
 
 ---
 
 <div align="center">
-  <b>Developed by Rudra Pratap Singh</b><br />
+  <b>Developed by Rudra Pratap Singh</b><br/>
   <sub>Campus Facility Maintenance Request Management System (Campus FMS)</sub>
 </div>
