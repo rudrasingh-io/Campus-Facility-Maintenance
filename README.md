@@ -240,7 +240,7 @@ To test each console without manual registration, use the pre-configured account
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/2007-RPS/Campus-Facility-Maintenance.git
+git clone https://github.com/rudrasingh-io/Campus-Facility-Maintenance.git
 cd Campus-Facility-Maintenance
 ```
 
